@@ -1,0 +1,71 @@
+{
+  "training_episodes": 180,
+  "test_seed_start": 100000,
+  "test_seeds": 20,
+  "scenarios": {
+    "steady": {
+      "fifo": {
+        "jobs": 4436,
+        "deadline_miss_rate": 0.5363,
+        "mean_latency_ticks": 18.03,
+        "p95_latency_ticks": 43,
+        "miss_rate_by_class": {
+          "0": 0.6517,
+          "1": 0.2921
+        }
+      },
+      "edf": {
+        "jobs": 4436,
+        "deadline_miss_rate": 0.4254,
+        "mean_latency_ticks": 15.67,
+        "p95_latency_ticks": 43,
+        "miss_rate_by_class": {
+          "0": 0.4007,
+          "1": 0.4775
+        }
+      },
+      "q_learning": {
+        "jobs": 4436,
+        "deadline_miss_rate": 0.2854,
+        "mean_latency_ticks": 16.97,
+        "p95_latency_ticks": 60,
+        "miss_rate_by_class": {
+          "0": 0.2988,
+          "1": 0.257
+        }
+      }
+    },
+    "bursty": {
+      "fifo": {
+        "jobs": 4448,
+        "deadline_miss_rate": 0.6915,
+        "mean_latency_ticks": 24.4,
+        "p95_latency_ticks": 54,
+        "miss_rate_by_class": {
+          "0": 0.813,
+          "1": 0.4415
+        }
+      },
+      "edf": {
+        "jobs": 4448,
+        "deadline_miss_rate": 0.5969,
+        "mean_latency_ticks": 21.14,
+        "p95_latency_ticks": 54,
+        "miss_rate_by_class": {
+          "0": 0.5481,
+          "1": 0.6974
+        }
+      },
+      "q_learning": {
+        "jobs": 4448,
+        "deadline_miss_rate": 0.4535,
+        "mean_latency_ticks": 25.94,
+        "p95_latency_ticks": 77,
+        "miss_rate_by_class": {
+          "0": 0.5454,
+          "1": 0.2641
+        }
+      }
+    }
+  }
+}
