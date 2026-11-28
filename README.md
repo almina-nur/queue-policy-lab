@@ -1,31 +1,33 @@
 # Queue Policy Lab
 
-A reproducible CPU job scheduling experiment. The simulator compares FIFO, earliest deadline first (EDF), and a tabular Q-learning policy on identical workloads.
+[Türkçe](README.md) · [English](README.en.md)
 
-## Run locally
+Bu proje, CPU iş zamanlama politikalarını karşılaştırmak için tekrarlanabilir bir simülasyon sunar. FIFO, en yakın son teslim zamanına öncelik veren EDF ve tablosal Q-öğrenme politikası aynı iş yükleri üzerinde değerlendirilir.
 
-Use Python 3.10 or newer. The project uses the standard library.
+## Yerelde çalıştırma
+
+Python 3.10 veya üzeri gerekir. Proje yalnızca Python standart kütüphanesini kullanır.
 
 ```sh
 python -m unittest -v
 python queue_lab.py
 ```
 
-The default benchmark trains on 180 simulated workloads and evaluates the frozen policy on 20 held-out seeds in each scenario. Jobs belong to two classes and are served by one non-preemptive simulated worker. All policies choose among the heads of the class queues. EDF uses absolute deadlines. The learner observes capped queue lengths and bucketed slack and receives a penalty for latency and missed deadlines.
+Varsayılan karşılaştırmada Q-öğrenme politikası 180 simüle edilmiş iş yüküyle eğitilir. Eğitim tamamlandıktan sonra politika sabitlenir ve her senaryoda eğitimden ayrı tutulan 20 rastgelelik tohumu ile değerlendirilir. İşler iki sınıfa ayrılır. Simülasyondaki tek işleyici, başladığı işi kesintiye uğratmadan tamamlar. Tüm politikalar bir sonraki işi sınıf kuyruklarının başındaki işler arasından seçer. EDF, mutlak son teslim zamanlarını kullanır. Q-öğrenme ajanı, üst sınır uygulanmış kuyruk uzunluklarını ve aralıklara ayrılmış zaman payını gözlemler. Gecikme ve kaçırılan son teslim süreleri ödül fonksiyonunda cezalandırılır.
 
-The scenarios have the same expected arrival count over 640 simulation ticks. The burst scenario concentrates arrivals at the beginning of each 80-tick cycle. The policies receive the same realized jobs in each seed and drain the remaining queue after the arrival window.
+Her iki senaryoda da 640 simülasyon adımı boyunca beklenen iş gelişi sayısı aynıdır. Kümeli geliş senaryosunda işler, 80 adımlık her döngünün başında yoğunlaşır. Her tohum için bütün politikalar üretilen aynı işleri alır ve yeni iş gelişi sona erdiğinde kuyrukta kalan işleri tamamlar.
 
-## Reference results
+## Referans sonuçlar
 
-| Traffic | Policy | Deadline misses | p95 turnaround (ticks) |
+| İş gelişi | Politika | Son teslim süresini kaçırma oranı | Tamamlanma süresi p95 (adım) |
 | --- | --- | ---: | ---: |
-| Steady | FIFO | 53.63% | 43 |
-| Steady | EDF | 42.54% | 43 |
-| Steady | Q-learning | 28.54% | 60 |
-| Bursty | FIFO | 69.15% | 54 |
-| Bursty | EDF | 59.69% | 54 |
-| Bursty | Q-learning | 45.35% | 77 |
+| Düzenli | FIFO | %53,63 | 43 |
+| Düzenli | EDF | %42,54 | 43 |
+| Düzenli | Q-öğrenme | %28,54 | 60 |
+| Kümeli | FIFO | %69,15 | 54 |
+| Kümeli | EDF | %59,69 | 54 |
+| Kümeli | Q-öğrenme | %45,35 | 77 |
 
-Turnaround is measured from job arrival to completion. Results are pooled across the held-out workloads and recorded in [benchmark.json](benchmark.json), including misses by class.
+Tamamlanma süresi, işin gelişinden tamamlanmasına kadar geçen süreyi ifade eder. Sonuçlar, eğitimden ayrı tutulan iş yükleri birleştirilerek hesaplanmıştır. Sınıf bazındaki kaçırma oranları dahil tüm sonuçlar [benchmark.json](benchmark.json) dosyasında yer alır.
 
-The learned policy misses fewer deadlines in these workloads and has a worse latency tail. The comparison uses synthetic jobs, one training seed for the learner, and two arrival patterns. The time unit is a simulated tick. Results measure the configured workload and reward and provide no production latency estimate.
+Q-öğrenme her iki senaryoda da son teslim süresini kaçırma oranını düşürürken p95 tamamlanma süresini artırdı. Karşılaştırma sentetik işler, iki iş geliş örüntüsü ve Q-öğrenme için tek bir eğitim tohumu kullanır. Ölçüm birimi simülasyon adımıdır. Bulgular, deneydeki iş yüklerini ve ödül fonksiyonunu yansıtır.
