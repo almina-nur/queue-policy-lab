@@ -79,3 +79,7 @@ The experiment uses synthetic jobs, a single worker, two job classes, and one tr
 - Train with multiple seeds and report variation across runs.
 - Vary latency and deadline penalties independently and compare per-class outcomes.
 - Evaluate additional arrival patterns and load levels.
+
+## License
+
+This project is released under the [MIT License](LICENSE).

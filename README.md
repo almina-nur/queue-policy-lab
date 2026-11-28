@@ -79,3 +79,7 @@ Deney sentetik işler, tek işleyici, iki iş sınıfı ve tek eğitim tohumu ku
 - Birden çok eğitim tohumu kullanıp sonuçların koşular arasındaki değişimini raporlamak.
 - Gecikme ve kaçırma cezalarını ayrı ayrı değiştirip sınıf bazındaki sonuçları karşılaştırmak.
 - Farklı iş geliş örüntüleri ve yük yoğunluklarında değerlendirme yapmak.
+
+## Lisans
+
+Bu proje [MIT Lisansı](LICENSE) ile yayımlanır.
